@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eco Center - Materiales</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="index.html"><span class="brand-mark">EC</span><span>Eco Center</span></a>
+        <nav class="main-nav" aria-label="Navegacion principal">
+          <a class="nav-link" href="index.html">Inicio</a>
+          <a class="nav-link active" href="materiales.html">Materiales</a>
+          <a class="nav-link" href="recoleccion.html">Recoleccion</a>
+          <a class="nav-link" href="registro.html">Registro</a>
+          <a class="nav-cart" href="pago.html">Carrito <span id="cartCount">0</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="page-heading container">
+        <span class="eyebrow">Catalogo mock</span>
+        <h1>Materiales</h1>
+        <p>Compra materiales reciclables o revisa bioproductos de ejemplo.</p>
+      </section>
+
+      <section class="materials-section">
+        <div class="container materials-layout">
+          <div class="catalog-panel">
+            <div class="section-toolbar">
+              <div>
+                <h2>Compra y venta</h2>
+              </div>
+              <div class="filter-group">
+                <label for="filterType">Mostrar</label>
+                <select id="filterType">
+                  <option value="all">Todos</option>
+                  <option value="residuo">Residuos</option>
+                  <option value="producto">Bioproductos</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="search-row">
+              <label class="search-box" for="searchInput">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" placeholder="Busca PET, carton, vidrio..." />
+              </label>
+              <button class="btn-primary" id="searchBtn">Buscar</button>
+            </div>
+
+            <div class="mode-row" aria-label="Acciones principales">
+              <span class="mode-pill active">Comprar material</span>
+              <a class="mode-pill" href="registro.html">Vender material</a>
+            </div>
+
+            <div class="grid" id="productsGrid"></div>
+          </div>
+
+          <aside class="cart-summary" aria-label="Resumen del carrito">
+            <span class="eyebrow">Pedido</span>
+            <h2>Resumen</h2>
+            <div class="small muted" id="cartList">No hay materiales agregados.</div>
+            <div class="cart-total-row">
+              <strong>Total</strong>
+              <span id="cartTotal">$0.00</span>
+            </div>
+            <a class="btn-primary full-width" href="pago.html">Ir a pagar</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" style="display: none;">
+      <div class="modal-card">
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+        <button id="closeModalBtn" class="btn-secondary">Cerrar</button>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

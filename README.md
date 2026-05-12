@@ -18,8 +18,9 @@ This project was originally created as a junior/student project. The current str
 ## Stack
 
 - Frontend: HTML, CSS, TypeScript, compiled JavaScript
-- Backend: Python, FastAPI, SQLAlchemy
-- Database: Microsoft SQL Server running in Docker
+- Demo data: mock data in `frontend/main.ts`
+- Backend: Python, FastAPI, SQLAlchemy. Kept in the repo as a future/API reference, but not required for the current demo UI.
+- Database: Microsoft SQL Server running in Docker. Optional for backend work, not required for the current demo UI.
 - Python database driver: `pymssql`
 - Local static server: Python `http.server`
 - TypeScript compiler: `typescript`
@@ -29,8 +30,10 @@ This project was originally created as a junior/student project. The current str
 When running locally with the documented defaults:
 
 - Frontend: http://127.0.0.1:5500/index.html
-- Backend API root: http://127.0.0.1:8000/
-- Products API: http://127.0.0.1:8000/api/products
+- Materials page: http://127.0.0.1:5500/materiales.html
+- Collection page: http://127.0.0.1:5500/recoleccion.html
+- Seller registration: http://127.0.0.1:5500/registro.html
+- Demo payment: http://127.0.0.1:5500/pago.html
 
 ## Quick Start
 
@@ -44,30 +47,10 @@ npm install
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-docker run -d --name ecocenter-sql `
-  -e ACCEPT_EULA=Y `
-  -e MSSQL_SA_PASSWORD=EcoCenter123! `
-  -p 14333:1433 `
-  mcr.microsoft.com/mssql/server:2022-latest
-
-docker exec ecocenter-sql /opt/mssql-tools18/bin/sqlcmd `
-  -S localhost `
-  -U sa `
-  -P "EcoCenter123!" `
-  -C `
-  -Q "IF DB_ID('ecocenterdb') IS NULL CREATE DATABASE ecocenterdb"
-
 npx tsc
 ```
 
-Start the backend:
-
-```powershell
-cd backend
-..\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
-```
-
-Start the frontend in another terminal:
+Start the frontend:
 
 ```powershell
 cd frontend
@@ -84,10 +67,10 @@ For more complete setup details, see [Setup and Running](docs/setup-and-running.
 
 ## What Works Today
 
-- The frontend loads from `frontend/index.html`.
-- Product cards render from `GET /api/products`.
-- If the database is empty, the backend seeds a few sample products.
-- The cart works in browser memory.
+- The frontend is split into multiple pages under `frontend/`.
+- Product cards render from mock data in `frontend/main.ts`.
+- The current demo does not require the backend or database.
+- The cart persists in browser `localStorage`.
 - Product filtering and search work on the loaded product list.
 - The registration form validates only in the frontend.
 - The payment section is a UI mockup.
@@ -98,8 +81,7 @@ For more complete setup details, see [Setup and Running](docs/setup-and-running.
 - The cart is not persisted to the database.
 - The registration form does not currently call the backend.
 - There are no automated tests yet.
-- The SQL Server credentials are development-only defaults.
-- The API surface is intentionally small and currently only exposes `/` and `/api/products`.
+- The backend/database files are optional for future work and are not used by the current static demo.
 
 ## Recommended Next Steps
 

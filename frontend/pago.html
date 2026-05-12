@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eco Center - Pago</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="index.html"><span class="brand-mark">EC</span><span>Eco Center</span></a>
+        <nav class="main-nav" aria-label="Navegacion principal">
+          <a class="nav-link" href="index.html">Inicio</a>
+          <a class="nav-link" href="materiales.html">Materiales</a>
+          <a class="nav-link" href="recoleccion.html">Recoleccion</a>
+          <a class="nav-link" href="registro.html">Registro</a>
+          <a class="nav-cart active" href="pago.html">Carrito <span id="cartCount">0</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="payment-section">
+        <div class="container payment-card">
+          <div>
+            <span class="eyebrow">Pago simulado</span>
+            <h1>Confirmacion del pedido</h1>
+            <p>Revisa el carrito y cierra el flujo de demostracion.</p>
+            <div class="payment-summary-list" id="cartList">No hay materiales agregados.</div>
+          </div>
+          <form id="payment-form" class="payment-form">
+            <div class="form-group">
+              <label for="paymentMethod">Metodo de pago</label>
+              <select id="paymentMethod">
+                <option>Efectivo al entregar</option>
+                <option>Transferencia (SPEI)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="amount">Monto a confirmar</label>
+              <input type="text" id="amount" value="$0.00" readonly />
+            </div>
+            <div class="cart-total-row">
+              <strong>Total</strong>
+              <span id="cartTotal">$0.00</span>
+            </div>
+            <button type="submit" class="btn-primary">Confirmar pedido demo</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" style="display: none;">
+      <div class="modal-card">
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+        <button id="closeModalBtn" class="btn-secondary">Cerrar</button>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

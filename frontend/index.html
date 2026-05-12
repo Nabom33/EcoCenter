@@ -3,180 +3,85 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Eco Center — Mercado Sostenible</title>
+    <title>Eco Center - Inicio</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
+    <header class="site-header">
       <div class="container nav-container">
-        <div class="brand">Eco Center <span class="badge">Reciclaje</span></div>
-        <nav>
-          <a class="nav-link" href="#productos">Comprar</a>
-          <a class="nav-link" href="#registro">Vender material</a>
-          <a class="nav-link" href="#mapa">Punto de recolección</a>
-          <a class="nav-link" href="#pagos">Pagos</a>
-          <button class="nav-link" id="openCartBtn">
-            Carrito (<span id="cartCount">0</span>)
-          </button>
+        <a class="brand" href="index.html"><span class="brand-mark">EC</span><span>Eco Center</span></a>
+        <nav class="main-nav" aria-label="Navegacion principal">
+          <a class="nav-link active" href="index.html">Inicio</a>
+          <a class="nav-link" href="materiales.html">Materiales</a>
+          <a class="nav-link" href="recoleccion.html">Recoleccion</a>
+          <a class="nav-link" href="registro.html">Registro</a>
+          <a class="nav-cart" href="pago.html">Carrito <span id="cartCount">0</span></a>
         </nav>
       </div>
     </header>
-    <section class="guia-rapida container">
-      <h2 class="titulo-guia">¿Cómo usar Eco Center?</h2>
-      <h3 class="subtitulo-guia">
-        Sigue estos simples pasos para reciclar y vender tus materiales.
-      </h3>
-      <div class="grid-guia">
-        <div class="tarjeta-paso">
-          <div class="icono-paso">📦</div>
-          <h3>1. Junta y Limpia</h3>
-          <p>Separa tu plástico, vidrio o cartón. Asegúrate de que estén limpios.</p>
-        </div>
-        <div class="tarjeta-paso">
-          <div class="icono-paso">📍</div>
-          <h3>2. Busca un Punto</h3>
-          <p>Usa nuestro mapa para ver dónde llevar tus materiales en Teziutlán.</p>
-        </div>
-        <div class="tarjeta-paso">
-          <div class="icono-paso">🌱</div>
-          <h3>3. Cuida el Planeta</h3>
-          <p>¡Listo! Al reciclar ayudas a que nuestra ciudad esté más limpia.</p>
-        </div>
-      </div>
-    </section>
 
-    <main class="main container">
-      <section class="hero">
-        <div class="hero-card">
-          <h1>Compra y venta de materiales reciclables</h1>
-          <p>Únete a la red local de economía circular.</p>
-          <div class="search">
-            <input id="searchInput" placeholder="Busca PET, cartón, vidrio..." />
-            <br /><br />
-            <button class="cta" id="searchBtn">Buscar</button>
+    <main>
+      <section class="hero-section">
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <span class="eyebrow">Demo estatica</span>
+            <h1>Mercado local para reciclar con orden</h1>
+            <p>
+              Eco Center muestra como una comunidad podria comprar, vender y entregar
+              materiales reciclables desde una interfaz sencilla.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="materiales.html">Ver materiales</a>
+              <a class="btn-secondary" href="registro.html">Registrar vendedor</a>
+            </div>
+          </div>
+          <div class="hero-visual mock-hero-art" role="img" aria-label="Ilustracion mock de materiales reciclables">
+            <div class="visual-note">
+              <strong>Demo sin base de datos</strong>
+              <span>Datos mock para presentacion</span>
+            </div>
           </div>
         </div>
-
-        <aside class="sidebar">
-          <h3>Resumen Lateral</h3>
-          <div class="small muted" id="cartList">Vacío</div>
-          <hr />
-          <div class="space-between">
-            <strong>Total:</strong> <span id="cartTotal">$0.00</span>
-          </div>
-          <button class="cta" style="width: 100%; margin-top: 15px" onclick="location.href='#pagos'">
-            Ir a Pagar
-          </button>
-        </aside>
       </section>
 
-      <section id="productos">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-          <div class="products-header">
-            <h2>Productos y Materiales</h2>
+      <section class="steps-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">Flujo principal</span>
+            <h2>Cuatro pasos claros</h2>
           </div>
-          <div class="filter-group">
-            <label for="filterType">Mostrar:</label>
-            <select id="filterType">
-              <option value="all">Todos</option>
-              <option value="residuo">Residuos</option>
-              <option value="producto">Bioproductos</option>
-            </select>
+          <div class="steps-grid">
+            <a class="step-card link-card" href="materiales.html">
+              <span class="step-number">1</span>
+              <h3>Explorar materiales</h3>
+              <p>Revisa residuos y bioproductos disponibles en el catalogo mock.</p>
+            </a>
+            <a class="step-card link-card" href="registro.html">
+              <span class="step-number">2</span>
+              <h3>Registrar vendedor</h3>
+              <p>Captura datos basicos para simular el alta de una cuenta.</p>
+            </a>
+            <a class="step-card link-card" href="recoleccion.html">
+              <span class="step-number">3</span>
+              <h3>Ver punto de entrega</h3>
+              <p>Consulta un mapa mock con un punto de recoleccion sugerido.</p>
+            </a>
+            <a class="step-card link-card" href="pago.html">
+              <span class="step-number">4</span>
+              <h3>Confirmar demo</h3>
+              <p>Revisa el carrito y cierra el flujo con un pago simulado.</p>
+            </a>
           </div>
         </div>
-        <div class="grid" id="productsGrid"></div>
       </section>
     </main>
 
-    <!-- MAPA -->
-    <section id="mapa" class="container">
-      <h2 style="text-align: center; margin-bottom: 20px">Puntos de Recolección en Teziutlán</h2>
-      <div class="map-container">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3744.156828522384!2d-97.3625!3d19.8167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDQ5JzAwLjAiTiA5N8KwMjEnNDUuMCJX!5e0!3m2!1ses-419!2smx!4v1710000000000!5m2!1ses-419!2smx"
-          allowfullscreen="" loading="lazy">
-        </iframe>
-      </div>
-    </section>
-
-    <section id="registro" class="container section-padding">
-      <div class="registration-card">
-        <h2>Registro de usuario</h2>
-        <form id="registerForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="rNombre">Nombre</label>
-              <input type="text" id="rNombre" placeholder="Tu nombre completo" required />
-            </div>
-            <div class="form-group">
-              <label for="rEmail">Correo</label>
-              <input type="email" id="rEmail" placeholder="ejemplo@correo.com" required />
-            </div>
-          </div>
-            <div class="form-group">
-                <label for="rTelefono">Telefono</label>
-                <input type="tel" id="rTelefono" placeholder="10 digitos" required>
-            </div>
-            <div class="form-group">
-                <label for="rTipo_Usuario">Tipo de Usuario</label>
-                <select id="rTipo_Usuario" required>
-                    <option value="disabled select">Seleccione una opción</option>
-                    <option value="particular">Particular</option>
-                    <option value="Empresa">Empresa</option>
-                </select>
-            </div>
-          <div class="form-group">
-            <label for="rPassword">Contraseña</label>
-            <input type="password" id="rPassword" placeholder="Mínimo 6 caracteres" required />
-          </div>
-          <div id="registerMsg"></div>
-          <div class="form-actions">
-            <button type="submit" class="btn-primary">Crear cuenta</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section id="pagos" class="container section-padding">
-      <div class="payment-container">
-        <div class="payment-card">
-          <h2>Resumen de pago</h2>
-          <div>Tu carrito está vacío.</div>
-          <hr />
-          <form id="payment-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label>Método de pago</label>
-                <select>
-                  <option>Efectivo al entregar</option>
-                  <option>Transferencia (SPEI)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Monto a confirmar</label>
-                  <label for="amount"></label><input type="text" id="amount" value="$0.00" readonly />
-              </div>
-            </div>
-            <button type="submit" class="btn-primary">Confirmar Pedido</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <div id="modal" class="modal" style="display: none;">
-      <div class="modal-card">
-        <h2 id="modalTitle"></h2>
-        <div id="modalBody"></div>
-        <button id="closeModalBtn">Cerrar</button>
-      </div>
-    </div>
-
     <footer class="main-footer">
-      <div class="footer-bottom">
-        <p>&copy; 2026 Eco Center - Proyecto de Ingeniería en Sistemas</p>
+      <div class="container footer-bottom">
+        <p>&copy; 2026 Eco Center - Proyecto de Ingenieria en Sistemas</p>
       </div>
     </footer>
 
-   <script type="module" src="main.js"></script>
+    <script type="module" src="main.js"></script>
   </body>
 </html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eco Center - Recoleccion</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="index.html"><span class="brand-mark">EC</span><span>Eco Center</span></a>
+        <nav class="main-nav" aria-label="Navegacion principal">
+          <a class="nav-link" href="index.html">Inicio</a>
+          <a class="nav-link" href="materiales.html">Materiales</a>
+          <a class="nav-link active" href="recoleccion.html">Recoleccion</a>
+          <a class="nav-link" href="registro.html">Registro</a>
+          <a class="nav-cart" href="pago.html">Carrito <span id="cartCount">0</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="pickup-section">
+        <div class="container pickup-layout">
+          <div>
+            <span class="eyebrow">Punto sugerido</span>
+            <h1>Punto de entrega demo</h1>
+            <p>
+              Este mapa es una maqueta visual. Sirve para explicar donde se
+              entregarian los materiales sin depender de Google Maps.
+            </p>
+            <div class="pickup-details">
+              <strong>Eco Punto Centro</strong>
+              <span>Zona centro, Teziutlan, Puebla</span>
+              <span>Horario demo: 9:00 - 18:00</span>
+              <span>Recibe: PET, carton, vidrio y compost</span>
+            </div>
+          </div>
+
+          <div class="mock-map" aria-label="Mapa mock del punto de recoleccion">
+            <div class="map-road road-a"></div>
+            <div class="map-road road-b"></div>
+            <div class="map-road road-c"></div>
+            <div class="map-block block-a"></div>
+            <div class="map-block block-b"></div>
+            <div class="map-block block-c"></div>
+            <div class="map-pin"><span></span></div>
+            <div class="map-label">Eco Punto Centro</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

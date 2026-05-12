@@ -1,14 +1,17 @@
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-// 2. DATOS DE EJEMPLO
-let PRODUCTS = [
+const CART_KEY = "ecocenter_cart";
+function mockImage(label, color, accent) {
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" viewBox="0 0 520 320">
+            <rect width="520" height="320" fill="${color}"/>
+            <circle cx="420" cy="72" r="74" fill="${accent}" opacity="0.35"/>
+            <rect x="70" y="84" width="250" height="148" rx="18" fill="#ffffff" opacity="0.88"/>
+            <path d="M112 194h166M112 154h214M112 114h134" stroke="${accent}" stroke-width="18" stroke-linecap="round"/>
+            <text x="70" y="276" fill="#17382c" font-family="Arial, sans-serif" font-size="34" font-weight="700">${label}</text>
+        </svg>
+    `;
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+const PRODUCTS = [
     {
         id: 1,
         nombre: "Botella PET 1L",
@@ -16,106 +19,105 @@ let PRODUCTS = [
         precio: 12,
         unidad: "kg",
         desc: "PET lavado y sin etiquetas.",
-        img: "https://images.unsplash.com/photo-1533234458044-95c0d50da12e?auto=format&fit=crop&q=80&w=200",
+        img: mockImage("PET", "#e6f4ed", "#176b4f"),
     },
     {
         id: 2,
-        nombre: "Cartón Corrugado",
+        nombre: "Carton corrugado",
         tipo: "residuo",
         precio: 3,
         unidad: "kg",
-        desc: "Cartón seco y doblado.",
-        img: "https://images.unsplash.com/photo-1603530811773-455b72186846?auto=format&fit=crop&q=80&w=200",
+        desc: "Carton seco, limpio y doblado.",
+        img: mockImage("Carton", "#fff5cf", "#b8872b"),
     },
     {
         id: 3,
-        nombre: "Bolsas Biodegradables",
-        tipo: "producto",
-        precio: 180,
-        unidad: "pack",
-        desc: "Bolsas compostables 25u.",
-        img: "https://images.unsplash.com/photo-1591193113735-52607567159c?auto=format&fit=crop&q=80&w=200",
-    },
-    {
-        id: 4,
-        nombre: "Compost Orgánico",
-        tipo: "producto",
-        precio: 95,
-        unidad: "unidad",
-        desc: "Tierra lista para jardín 10L.",
-        img: "https://images.unsplash.com/photo-1585314062340-f1a5a7c9328d?auto=format&fit=crop&q=80&w=200",
-    },
-    {
-        id: 5,
-        nombre: "Vidrio Transparente",
+        nombre: "Vidrio transparente",
         tipo: "residuo",
         precio: 4,
         unidad: "kg",
-        desc: "Frascos y botellas limpias.",
-        img: "https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&q=80&w=200",
-    }
+        desc: "Frascos y botellas sin residuos.",
+        img: mockImage("Vidrio", "#e8f2f7", "#28587b"),
+    },
+    {
+        id: 4,
+        nombre: "Bolsas biodegradables",
+        tipo: "producto",
+        precio: 180,
+        unidad: "pack",
+        desc: "Paquete demo de 25 bolsas compostables.",
+        img: mockImage("Bolsas", "#edf7e8", "#6f9f44"),
+    },
+    {
+        id: 5,
+        nombre: "Compost organico",
+        tipo: "producto",
+        precio: 95,
+        unidad: "unidad",
+        desc: "Bolsa de 10L para jardin o macetas.",
+        img: mockImage("Compost", "#f3eee6", "#7b5d3a"),
+    },
 ];
-// 3. ESTADO DE LA APLICACIÓN
-let cart = [];
+function loadCart() {
+    const stored = localStorage.getItem(CART_KEY);
+    if (!stored)
+        return [];
+    try {
+        return JSON.parse(stored);
+    }
+    catch (_a) {
+        return [];
+    }
+}
+function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+let cart = loadCart();
 const productsGrid = document.getElementById("productsGrid");
 const cartCount = document.getElementById("cartCount");
 const cartList = document.getElementById("cartList");
 const cartTotal = document.getElementById("cartTotal");
 const amountField = document.getElementById("amount");
-const checkoutSummary = document.getElementById("checkoutSummary");
 const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
 const filterType = document.getElementById("filterType");
 const modal = document.getElementById("modal");
-function fetchProducts() {
-    return __awaiter(this, void 0, void 0, function* () {
-        try {
-            const response = yield fetch('http://127.0.0.1:8000/api/products');
-            if (!response.ok)
-                throw new Error("Error en la red");
-            PRODUCTS = yield response.json();
-        }
-        catch (error) {
-            console.error("No se pudo conectar con la API:", error);
-        }
-    });
-}
-// 5. FUNCIONES DE RENDERIZADO
 function renderProducts() {
     if (!productsGrid || !filterType || !searchInput)
         return;
     const selectedCategory = filterType.value;
-    const searchQuery = searchInput.value.toLowerCase();
-    productsGrid.innerHTML = "";
-    const filtered = PRODUCTS.filter((p) => {
-        const matchesCategory = selectedCategory === "all" || p.tipo === selectedCategory;
-        const matchesSearch = p.nombre.toLowerCase().includes(searchQuery);
+    const searchQuery = searchInput.value.toLowerCase().trim();
+    const filtered = PRODUCTS.filter((product) => {
+        const matchesCategory = selectedCategory === "all" || product.tipo === selectedCategory;
+        const matchesSearch = product.nombre.toLowerCase().includes(searchQuery);
         return matchesCategory && matchesSearch;
     });
+    productsGrid.innerHTML = "";
     if (filtered.length === 0) {
-        productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 50px;">No se encontraron artículos.</p>';
+        productsGrid.innerHTML = '<p class="empty-state">No se encontraron materiales.</p>';
         return;
     }
-    filtered.forEach((p) => {
+    filtered.forEach((product) => {
         const card = document.createElement("article");
         card.className = "card";
-        const badgeClass = p.tipo === "residuo" ? "badge-residuo" : "badge-producto";
-        const badgeText = p.tipo === "residuo" ? "Reciclaje" : "Bioproducto";
+        const badgeClass = product.tipo === "residuo" ? "badge-residuo" : "badge-producto";
+        const badgeText = product.tipo === "residuo" ? "Residuo" : "Bioproducto";
         card.innerHTML = `
             <div class="card-image-container">
                 <span class="card-badge ${badgeClass}">${badgeText}</span>
-                <img src="${p.img}" alt="${p.nombre}">
+                <img src="${product.img}" alt="${product.nombre}">
             </div>
             <div class="product-info">
                 <div class="product-header-row">
-                    <span class="product-title">${p.nombre}</span>
-                    <span class="price">$${p.precio} <small>/${p.unidad}</small></span>
+                    <span class="product-title">${product.nombre}</span>
+                    <span class="price">$${product.precio.toFixed(2)} <small>/${product.unidad}</small></span>
                 </div>
-                <p class="small muted">${p.desc}</p>
+                <p class="small muted">${product.desc}</p>
             </div>
             <div class="card-actions">
-                <input type="number" min="1" value="1" class="qty">
-                <button class="cta-small" onclick="addToCart(${p.id}, this)">Agregar</button>
-                <button class="btn-outline-small">Ver</button>
+                <input type="number" min="1" value="1" class="qty" aria-label="Cantidad">
+                <button class="cta-small" onclick="addToCart(${product.id}, this)">Agregar</button>
+                <button class="btn-outline-small" onclick="showModal('${product.nombre}', '${product.desc}')">Ver</button>
             </div>
         `;
         productsGrid.appendChild(card);
@@ -126,8 +128,8 @@ window.addToCart = function (id, btnElement) {
     if (!parent)
         return;
     const qtyInput = parent.querySelector(".qty");
-    const qty = parseInt(qtyInput.value) || 1;
-    const product = PRODUCTS.find((p) => p.id === id);
+    const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+    const product = PRODUCTS.find((item) => item.id === id);
     if (!product)
         return;
     const existing = cart.find((item) => item.id === id);
@@ -137,18 +139,24 @@ window.addToCart = function (id, btnElement) {
     else {
         cart.push(Object.assign(Object.assign({}, product), { qty }));
     }
-    btnElement.textContent = "¡Añadido!";
-    setTimeout(() => (btnElement.textContent = "Agregar"), 1000);
+    saveCart(cart);
+    btnElement.textContent = "Agregado";
+    setTimeout(() => (btnElement.textContent = "Agregar"), 900);
     updateCartUI();
 };
 function updateCartUI() {
-    if (cartCount) {
-        const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+    const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+    const totalMoney = cart.reduce((acc, item) => acc + item.precio * item.qty, 0);
+    const formattedTotal = `$${totalMoney.toFixed(2)}`;
+    if (cartCount)
         cartCount.textContent = totalItems.toString();
-    }
+    if (cartTotal)
+        cartTotal.textContent = formattedTotal;
+    if (amountField)
+        amountField.value = formattedTotal;
     if (cartList) {
         if (cart.length === 0) {
-            cartList.innerHTML = "No hay artículos.";
+            cartList.innerHTML = "No hay materiales agregados.";
         }
         else {
             cartList.innerHTML = cart
@@ -160,37 +168,27 @@ function updateCartUI() {
                 `).join("");
         }
     }
-    const totalMoney = cart.reduce((acc, item) => acc + item.precio * item.qty, 0);
-    const formattedTotal = `$${totalMoney.toFixed(2)}`;
-    if (cartTotal)
-        cartTotal.textContent = formattedTotal;
-    if (amountField)
-        amountField.value = formattedTotal;
-    if (checkoutSummary) {
-        checkoutSummary.innerHTML = cart.length === 0
-            ? "Tu carrito está vacío."
-            : `Total a pagar: <strong>${formattedTotal}</strong>`;
-    }
 }
-// 7. MANEJO DE FORMULARIOS
 const registerForm = document.getElementById("registerForm");
-if (registerForm) {
-    registerForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nombre = document.getElementById("rNombre").value;
-        const pass = document.getElementById("rPassword").value;
-        if (pass.length < 6) {
-            alert("La contraseña debe tener al menos 6 caracteres.");
-            return;
-        }
-        const msgElem = document.getElementById("registerMsg");
-        if (msgElem) {
-            msgElem.innerHTML = `<span style="color: green">¡Bienvenido/a, ${nombre}!</span>`;
-        }
-        registerForm.reset();
-    });
-}
-// 8. MODALES
+registerForm === null || registerForm === void 0 ? void 0 : registerForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const nombre = document.getElementById("rNombre").value;
+    const pass = document.getElementById("rPassword").value;
+    if (pass.length < 6) {
+        alert("La contrasena debe tener al menos 6 caracteres.");
+        return;
+    }
+    const msgElem = document.getElementById("registerMsg");
+    if (msgElem) {
+        msgElem.innerHTML = `<span class="success-message">Registro demo creado para ${nombre}.</span>`;
+    }
+    registerForm.reset();
+});
+const paymentForm = document.getElementById("payment-form");
+paymentForm === null || paymentForm === void 0 ? void 0 : paymentForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    window.showModal("Pedido demo confirmado", "El flujo de pago es simulado. No se envio informacion real.");
+});
 window.showModal = function (title, body) {
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
@@ -201,11 +199,11 @@ window.showModal = function (title, body) {
     }
 };
 document.addEventListener("DOMContentLoaded", () => {
-    fetchProducts().then(renderProducts);
+    renderProducts();
     updateCartUI();
-    // Eventos de filtros
     filterType === null || filterType === void 0 ? void 0 : filterType.addEventListener("change", renderProducts);
     searchInput === null || searchInput === void 0 ? void 0 : searchInput.addEventListener("input", renderProducts);
+    searchBtn === null || searchBtn === void 0 ? void 0 : searchBtn.addEventListener("click", renderProducts);
     const closeBtn = document.getElementById("closeModalBtn");
     closeBtn === null || closeBtn === void 0 ? void 0 : closeBtn.addEventListener("click", () => {
         if (modal)

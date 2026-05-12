@@ -4,7 +4,7 @@ This file captures senior-level observations and suggested next steps.
 
 ## Current Status
 
-Eco Center is a working local prototype. It has a static frontend, a small FastAPI backend, and a SQL Server database connection. The project can render product cards from the backend API.
+Eco Center is a working local prototype. The current demo is a static multipage frontend with mock product data. A small FastAPI backend and SQL Server connection remain in the repo for optional future API/database work.
 
 The project is not production-ready yet. That is expected for a junior/student project, but the foundation is now easier to understand and improve.
 
@@ -15,15 +15,16 @@ The project is not production-ready yet. That is expected for a junior/student p
 - Product model already exists in the backend.
 - Frontend has core user-facing sections: products, map, registration, cart summary, and payment.
 - Backend and frontend are now separated into dedicated folders.
+- The frontend demo can be shown without starting Docker, SQL Server, or FastAPI.
 
 ## Main Technical Risks
 
 - No automated tests.
-- No database migrations.
+- No database migrations for the optional backend.
 - No real authentication or password handling.
 - Registration is frontend-only.
 - Cart and checkout are frontend-only.
-- Seed data lives in the route file.
+- The frontend currently uses mock product data in `frontend/main.ts`.
 - Some backend imports depend on running from inside the `backend/` folder.
 - `main.js` is generated from `main.ts`, so developers must remember to run `npx tsc`.
 

@@ -45,11 +45,11 @@ The page includes:
 
 `frontend/main.ts` currently handles:
 
-- Loading products from `http://127.0.0.1:8000/api/products`
+- Loading mock products directly from `frontend/main.ts`
 - Rendering product cards
 - Filtering by product type
 - Searching by product name
-- Adding products to an in-memory cart
+- Adding products to a cart stored in browser `localStorage`
 - Updating cart count and total
 - Basic registration form validation
 - Showing and closing modals
@@ -86,7 +86,7 @@ This updates:
 frontend/main.js
 ```
 
-## Running the Frontend
+## Running the Frontend Demo
 
 From the project root:
 
@@ -101,9 +101,17 @@ Open:
 http://127.0.0.1:5500/index.html
 ```
 
+The current frontend demo is split into multiple static pages:
+
+- `index.html`
+- `materiales.html`
+- `recoleccion.html`
+- `registro.html`
+- `pago.html`
+
 ## Current Limitations
 
-- Cart state is stored only in browser memory.
+- Cart state is stored in browser `localStorage`.
 - Registration form does not submit to the backend.
 - Payment form is a UI mockup.
 - There is no automated frontend test suite.

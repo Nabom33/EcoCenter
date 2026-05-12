@@ -15,4 +15,4 @@ Use this folder as the documentation index for the project.
 
 ## Short Summary
 
-Eco Center is a local recycling marketplace prototype. The frontend is plain HTML/CSS/TypeScript. The backend is FastAPI with SQLAlchemy. The database is SQL Server, usually run through Docker during local development.
+Eco Center is a local recycling marketplace prototype. The current demo frontend is plain HTML/CSS/TypeScript and uses mock data. The FastAPI backend and SQL Server database remain in the repo as optional future/API work.

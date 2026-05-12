@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Eco Center - Registro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-container">
+        <a class="brand" href="index.html"><span class="brand-mark">EC</span><span>Eco Center</span></a>
+        <nav class="main-nav" aria-label="Navegacion principal">
+          <a class="nav-link" href="index.html">Inicio</a>
+          <a class="nav-link" href="materiales.html">Materiales</a>
+          <a class="nav-link" href="recoleccion.html">Recoleccion</a>
+          <a class="nav-link active" href="registro.html">Registro</a>
+          <a class="nav-cart" href="pago.html">Carrito <span id="cartCount">0</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <section class="account-section">
+        <div class="container account-layout">
+          <div class="account-intro">
+            <span class="eyebrow">Vendedores</span>
+            <h1>Registro de vendedor</h1>
+            <p>
+              Formulario mock para capturar datos basicos. No guarda informacion
+              en base de datos.
+            </p>
+          </div>
+
+          <form id="registerForm" class="registration-card">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rNombre">Nombre</label>
+                <input type="text" id="rNombre" placeholder="Tu nombre completo" required />
+              </div>
+              <div class="form-group">
+                <label for="rEmail">Correo</label>
+                <input type="email" id="rEmail" placeholder="ejemplo@correo.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rTelefono">Telefono</label>
+                <input type="tel" id="rTelefono" placeholder="10 digitos" required />
+              </div>
+              <div class="form-group">
+                <label for="rTipo_Usuario">Tipo de usuario</label>
+                <select id="rTipo_Usuario" required>
+                  <option value="">Seleccione una opcion</option>
+                  <option value="particular">Particular</option>
+                  <option value="empresa">Empresa</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rPassword">Contrasena</label>
+              <input type="password" id="rPassword" placeholder="Minimo 6 caracteres" required />
+            </div>
+            <div id="registerMsg"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Crear cuenta demo</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

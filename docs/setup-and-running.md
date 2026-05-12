@@ -1,20 +1,19 @@
 # Setup and Running
 
-This guide assumes Windows PowerShell and Docker Desktop.
+This guide assumes Windows PowerShell.
 
 If this is your first time setting up the project, read [Prerequisites for Beginners](prerequisites.md) before following this guide. If any technical words are unclear, check [Key Terms](key-terms.md).
 
 ## Prerequisites
 
-Install these first:
+For the current static demo, install these first:
 
 - Node.js and npm
 - Python 3.12 or newer
-- Docker Desktop
 - Git
 - PyCharm, recommended for trainees
 
-The project also uses SQL Server inside Docker.
+Docker Desktop is only needed if you want to work on the optional backend/database flow.
 
 ## Install Node Dependencies
 
@@ -42,7 +41,40 @@ Install backend dependencies:
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## Start SQL Server with Docker
+## Run the Current Static Demo
+
+The current UI demo uses mock data from `frontend/main.ts`. It does not need the backend, SQL Server, or Docker.
+
+Compile TypeScript:
+
+```powershell
+npx tsc
+```
+
+Start the frontend:
+
+```powershell
+cd frontend
+..\.venv\Scripts\python.exe -m http.server 5500 --bind 127.0.0.1
+```
+
+Open:
+
+```text
+http://127.0.0.1:5500/index.html
+```
+
+Main demo pages:
+
+- http://127.0.0.1:5500/index.html
+- http://127.0.0.1:5500/materiales.html
+- http://127.0.0.1:5500/recoleccion.html
+- http://127.0.0.1:5500/registro.html
+- http://127.0.0.1:5500/pago.html
+
+## Optional: Start SQL Server with Docker
+
+This is only needed for backend/API work.
 
 Start the container:
 
@@ -71,25 +103,9 @@ docker exec ecocenter-sql /opt/mssql-tools18/bin/sqlcmd `
   -Q "IF DB_ID('ecocenterdb') IS NULL CREATE DATABASE ecocenterdb"
 ```
 
-## Compile TypeScript
+## Optional: Run the Backend
 
-From the project root:
-
-```powershell
-npx tsc
-```
-
-This compiles:
-
-```text
-frontend/main.ts -> frontend/main.js
-```
-
-The browser loads `main.js`, so run this after changing `main.ts`.
-
-## Run the Backend
-
-Open a terminal at the project root:
+The current demo does not call the backend. Run this only if you are working on API/database features.
 
 ```powershell
 cd backend
@@ -98,33 +114,12 @@ cd backend
 
 Expected backend URLs:
 
-- http://127.0.0.1:8000/
-- http://127.0.0.1:8000/api/products
-
-## Run the Frontend
-
-Open a second terminal at the project root:
-
-```powershell
-cd frontend
-..\.venv\Scripts\python.exe -m http.server 5500 --bind 127.0.0.1
-```
-
-Open:
-
 ```text
-http://127.0.0.1:5500/index.html
+http://127.0.0.1:8000/
+http://127.0.0.1:8000/api/products
 ```
 
 ## Verify Everything Works
-
-Check the API:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/api/products
-```
-
-Expected result: a JSON array of products.
 
 Check the frontend:
 
@@ -134,7 +129,7 @@ Invoke-WebRequest http://127.0.0.1:5500/index.html
 
 Expected result: status code `200`.
 
-Then open the frontend in the browser and confirm product cards render under "Productos y Materiales".
+Then open the frontend in the browser and confirm product cards render on `materiales.html`.
 
 ## Stop the Project
 
