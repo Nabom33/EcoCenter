@@ -4,9 +4,12 @@
     "lib": ["DOM", "ES2015"],
     "module": "ESNext",
     "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
-  }
+  },
+  "include": ["frontend/**/*.ts"],
+  "exclude": ["node_modules", ".venv"]
 }

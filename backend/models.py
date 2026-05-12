@@ -11,8 +11,8 @@ class Usuario(Base):
     tipo_usuario = Column(String(45))
     contrasena = Column(String(60))
 
-    vendedor = relationship("Usuario", back_populates = "productos")
-    compras_asociadas = relationship("Compra", back_populates = "productos")
+    productos = relationship("Producto", back_populates="vendedor")
+    compras = relationship("Compra", back_populates="cliente")
 
 
 class Producto(Base):
@@ -24,7 +24,7 @@ class Producto(Base):
     precio = Column(DECIMAL(15, 2))
     unidad_medida = Column(String(50))
     categoria = Column(String(50))
-    imagen = Column(String(45))
+    imagen = Column(String(500))
 
     Usuario_id_usuario = Column(Integer, ForeignKey("Usuario.id_usuario"))
     vendedor = relationship("Usuario", back_populates="productos")

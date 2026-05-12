@@ -8,7 +8,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 // 2. DATOS DE EJEMPLO
-const PRODUCTS = [
+let PRODUCTS = [
     {
         id: 1,
         nombre: "Botella PET 1L",
@@ -57,7 +57,7 @@ const PRODUCTS = [
 ];
 // 3. ESTADO DE LA APLICACIÓN
 let cart = [];
-const productsGrid = document.getElementById("products-container");
+const productsGrid = document.getElementById("productsGrid");
 const cartCount = document.getElementById("cartCount");
 const cartList = document.getElementById("cartList");
 const cartTotal = document.getElementById("cartTotal");
@@ -66,6 +66,19 @@ const checkoutSummary = document.getElementById("checkoutSummary");
 const searchInput = document.getElementById("searchInput");
 const filterType = document.getElementById("filterType");
 const modal = document.getElementById("modal");
+function fetchProducts() {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            const response = yield fetch('http://127.0.0.1:8000/api/products');
+            if (!response.ok)
+                throw new Error("Error en la red");
+            PRODUCTS = yield response.json();
+        }
+        catch (error) {
+            console.error("No se pudo conectar con la API:", error);
+        }
+    });
+}
 // 5. FUNCIONES DE RENDERIZADO
 function renderProducts() {
     if (!productsGrid || !filterType || !searchInput)
@@ -73,25 +86,6 @@ function renderProducts() {
     const selectedCategory = filterType.value;
     const searchQuery = searchInput.value.toLowerCase();
     productsGrid.innerHTML = "";
-    let PRODUCTS = [];
-    function fetchProducts() {
-        return __awaiter(this, void 0, void 0, function* () {
-            try {
-                const response = yield fetch('http://127.0.0.1:8000/api/products');
-                if (!response.ok)
-                    throw new Error("Error en la red");
-                PRODUCTS = yield response.json();
-                renderProducts();
-            }
-            catch (error) {
-                console.error("No se pudo conectar con la API:", error);
-            }
-        });
-    }
-    document.addEventListener("DOMContentLoaded", () => {
-        fetchProducts().then(() => { });
-        updateCartUI();
-    });
     const filtered = PRODUCTS.filter((p) => {
         const matchesCategory = selectedCategory === "all" || p.tipo === selectedCategory;
         const matchesSearch = p.nombre.toLowerCase().includes(searchQuery);
@@ -206,9 +200,8 @@ window.showModal = function (title, body) {
         modal.style.display = "flex";
     }
 };
-// 9. INICIALIZACIÓN
 document.addEventListener("DOMContentLoaded", () => {
-    renderProducts();
+    fetchProducts().then(renderProducts);
     updateCartUI();
     // Eventos de filtros
     filterType === null || filterType === void 0 ? void 0 : filterType.addEventListener("change", renderProducts);

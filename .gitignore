@@ -1,0 +1,36 @@
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime logs
+*.log
+
+# Build/cache output
+dist/
+build/
+.cache/
+
+# Editor/OS local files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

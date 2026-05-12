@@ -14,7 +14,7 @@ interface CartItem extends Product {
 }
 
 // 2. DATOS DE EJEMPLO
-const PRODUCTS: Product[] = [
+let PRODUCTS: Product[] = [
     {
         id: 1,
         nombre: "Botella PET 1L",
@@ -65,7 +65,7 @@ const PRODUCTS: Product[] = [
 // 3. ESTADO DE LA APLICACIÓN
 let cart: CartItem[] = [];
 
-const productsGrid = document.getElementById("products-container") as HTMLElement | null;
+const productsGrid = document.getElementById("productsGrid") as HTMLElement | null;
 const cartCount = document.getElementById("cartCount") as HTMLElement | null;
 const cartList = document.getElementById("cartList") as HTMLElement | null;
 const cartTotal = document.getElementById("cartTotal") as HTMLElement | null;
@@ -75,6 +75,17 @@ const searchInput = document.getElementById("searchInput") as HTMLInputElement |
 const filterType = document.getElementById("filterType") as HTMLSelectElement | null;
 const modal = document.getElementById("modal") as HTMLElement | null;
 
+async function fetchProducts(): Promise<void> {
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/products');
+        if (!response.ok) throw new Error("Error en la red");
+
+        PRODUCTS = await response.json();
+    } catch (error) {
+        console.error("No se pudo conectar con la API:", error);
+    }
+}
+
 // 5. FUNCIONES DE RENDERIZADO
 function renderProducts(): void {
     if (!productsGrid || !filterType || !searchInput) return;
@@ -83,24 +94,6 @@ function renderProducts(): void {
     const searchQuery = searchInput.value.toLowerCase();
 
     productsGrid.innerHTML = "";
-
-let PRODUCTS: Product[] = [];
-async function fetchProducts(): Promise<void> {
-    try {
-const response = await fetch('http://127.0.0.1:8000/api/products');
-if (!response.ok) throw new Error("Error en la red");
-
-        PRODUCTS = await response.json();
-        renderProducts();
-    } catch (error) {
-        console.error("No se pudo conectar con la API:", error);
-    }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    fetchProducts().then(() =>{} );
-    updateCartUI();
-});
 
     const filtered = PRODUCTS.filter((p) => {
         const matchesCategory = selectedCategory === "all" || p.tipo === selectedCategory;
@@ -240,7 +233,7 @@ window.showModal = function (title: string, body: string): void {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-    renderProducts();
+    fetchProducts().then(renderProducts);
     updateCartUI();
 
     // Eventos de filtros
